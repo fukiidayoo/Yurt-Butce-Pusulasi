@@ -124,7 +124,7 @@
     max-width: 860px;
     padding: 36px;
   }
-  .icerik section { margin-bottom: 36px; }
+  .icerik section { margin-bottom: 36px; scroll-margin-top: 130px; }
   .icerik h2 { font-size: 1.5rem; margin-bottom: 10px; }
   .icerik p { max-width: 70ch; }
 
@@ -145,6 +145,138 @@
     background: var(--sari);
     padding: 24px 28px;
     border-radius: 6px;
+  }
+
+
+  /* ---------- BÜTÇE TAKİP ---------- */
+  .kart {
+    border: 2px solid var(--kirmizi);
+    border-radius: 10px;
+    padding: 22px 24px;
+    background: var(--beyaz);
+  }
+  .alan { display: block; font-weight: 600; margin-bottom: 6px; }
+  .icerik input, .icerik select {
+    width: 100%;
+    padding: 10px 12px;
+    font: inherit;
+    color: var(--yazi);
+    background: var(--beyaz);
+    border: 2px solid #bbb;
+    border-radius: 8px;
+  }
+  .icerik input:focus, .icerik select:focus { border-color: var(--kirmizi); outline: 0; }
+  #limit { max-width: 260px; }
+
+  .form-satir {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 1fr;
+    gap: 14px;
+  }
+  .buton {
+    margin-top: 16px;
+    padding: 11px 22px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--beyaz);
+    background: var(--kirmizi);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .buton:hover { background: var(--kirmizi-koyu); }
+
+  .ipucu {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: var(--sari);
+    border-left: 6px solid var(--kirmizi);
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .ipucu::before { content: "💡 Tasarruf ipucu: "; }
+
+  /* Özet kutuları */
+  .ozet {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+  .ozet-kutu {
+    border: 2px solid var(--kirmizi);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .ozet-kutu span { display: block; font-size: 0.9rem; }
+  .ozet-kutu strong { font-size: 1.5rem; }
+  .ozet-kutu strong.eksi { color: var(--kirmizi); }
+
+  .cubuk {
+    grid-column: 1 / -1;
+    height: 14px;
+    background: #eee;
+    border-radius: 7px;
+    overflow: hidden;
+  }
+  #cubukDolgu {
+    height: 100%;
+    width: 0;
+    background: #2e8b57;
+    transition: width 0.3s, background 0.3s;
+  }
+  #cubukDolgu.sari  { background: var(--sari); }
+  #cubukDolgu.kirmizi { background: var(--kirmizi); }
+
+  .uyari {
+    grid-column: 1 / -1;
+    padding: 14px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+  .uyari[hidden] { display: none; }
+  .uyari.sari { background: var(--sari); color: #222; border: 2px solid #c9a000; }
+  .uyari.kirmizi { background: var(--kirmizi); color: var(--beyaz); border: 2px solid var(--kirmizi-koyu); }
+
+  /* Liste */
+  .bos { color: #777; }
+  .bos[hidden] { display: none; }
+  .harcama-listesi { list-style: none; }
+  .harcama-listesi li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ddd;
+  }
+  .harcama-listesi li:last-child { border-bottom: 0; }
+  .h-bilgi { flex: 1; min-width: 0; }
+  .h-ad { font-weight: 700; overflow-wrap: anywhere; }
+  .h-kat {
+    display: inline-block;
+    margin-top: 2px;
+    padding: 1px 10px;
+    font-size: 0.8rem;
+    background: var(--sari);
+    border-radius: 20px;
+  }
+  .h-tutar { font-weight: 700; white-space: nowrap; }
+  .sil {
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--kirmizi);
+    background: transparent;
+    border: 2px solid var(--kirmizi);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .sil:hover { background: var(--kirmizi); color: var(--beyaz); }
+
+  @media (max-width: 760px) {
+    .form-satir, .ozet { grid-template-columns: 1fr; }
+    #limit { max-width: none; }
   }
 
   /* ---------- TELEFON ---------- */
@@ -179,9 +311,9 @@
     <nav>
       <a href="#">Ana sayfa</a>
       <a href="#">Gelirlerim</a>
-      <a href="#">Harcamalarım</a>
-      <a href="#">Bütçe planı</a>
-      <a href="#">Tasarruf ipuçları</a>
+      <a href="#liste">Harcamalarım</a>
+      <a href="#butce">Bütçe planı</a>
+      <a href="#ekle">Tasarruf ipuçları</a>
       <a href="#">Raporlar</a>
       <a href="#">Hakkımızda</a>
       <a href="#">İletişim</a>
@@ -196,28 +328,304 @@
     </header>
 
     <main class="icerik">
-      <section>
-        <h2>Yazı başlığı</h2>
-        <p>Buraya sitenin tanıtım yazısını ekleyebilirsin. Yurtta kalan öğrencilerin gelirini, giderini ve aylık bütçesini kolayca takip etmesi için hazırlanan bir sayfa.</p>
+
+      <!-- 1) AYLIK BÜTÇE LİMİTİ -->
+      <section class="kart" id="butce">
+        <h2>Aylık bütçe limiti</h2>
+        <label class="alan" for="limit">Bu ay en fazla ne kadar harcayabilirsin? (TL)</label>
+        <input type="number" id="limit" min="0" step="1" inputmode="numeric" placeholder="Örn: 5000">
       </section>
 
-      <div class="resim">
-        Resim
-        <!-- Resim eklemek için yukarıdaki "Resim" yazısını silip şunu yaz:
-             <img src="resim.jpg" alt="Açıklama"> -->
-      </div>
-
-      <section class="sari-alan">
-        <h2>Sarı arka planlı yazı</h2>
-        <p>Önemli duyuruları ve ipuçlarını bu alanda göstereceğiz. Arka plan sarı, yazı koyu renk olduğu için kolay okunur.</p>
+      <!-- 2) ÖZET + UYARI -->
+      <section class="ozet" aria-live="polite">
+        <div class="ozet-kutu"><span>Toplam harcama</span><strong id="toplam">0 TL</strong></div>
+        <div class="ozet-kutu"><span>Kalan bütçe</span><strong id="kalan">0 TL</strong></div>
+        <div class="ozet-kutu"><span>Kullanılan</span><strong id="yuzde">%0</strong></div>
+        <div class="cubuk" aria-hidden="true"><div id="cubukDolgu"></div></div>
+        <div id="uyari" class="uyari" hidden role="alert"></div>
       </section>
 
-      <section>
-        <h2>Yazı başlığı</h2>
-        <p>Bu bölümde sitenin diğer yazıları yer alacak. İçeriği kendi yazılarınla değiştirebilirsin.</p>
+      <!-- 3) HARCAMA EKLEME FORMU -->
+      <section class="kart" id="ekle">
+        <h2>Harcama ekle</h2>
+        <form id="form" autocomplete="off">
+          <div class="form-satir">
+            <div>
+              <label class="alan" for="ad">Harcama adı</label>
+              <input type="text" id="ad" maxlength="60" placeholder="Örn: Latte" required>
+            </div>
+            <div>
+              <label class="alan" for="kategori">Kategori</label>
+              <select id="kategori">
+                <option>Yemek</option>
+                <option>Kahve/Atıştırmalık</option>
+                <option>Ulaşım</option>
+                <option>Kırtasiye</option>
+                <option>Diğer</option>
+              </select>
+            </div>
+            <div>
+              <label class="alan" for="tutar">Tutar (TL)</label>
+              <input type="number" id="tutar" min="0.01" step="0.01" inputmode="decimal" placeholder="0" required>
+            </div>
+          </div>
+          <div class="ipucu" id="ipucu"></div>
+          <button type="submit" class="buton">Harcamayı ekle</button>
+        </form>
       </section>
+
+      <!-- 4) HARCAMA LİSTESİ -->
+      <section class="kart" id="liste">
+        <h2>Harcamalarım</h2>
+        <p id="bos" class="bos">Henüz harcama eklemedin.</p>
+        <ul id="harcamaListesi" class="harcama-listesi"></ul>
+      </section>
+
     </main>
   </div>
+
+<script>
+  /* =====================================================================
+     YURT BÜTÇE PUSULASI - JAVASCRIPT (satır satır açıklamalı)
+     ===================================================================== */
+
+  // --- 1) SABİTLER VE DEĞİŞKENLER ---------------------------------------
+
+  // localStorage'da verileri hangi isimle saklayacağımızı belirliyoruz.
+  // "Anahtar" bir çekmece etiketi gibidir; veriyi sonra bu etiketle buluruz.
+  const ANAHTAR_LIMIT = "yurtButce.limit";
+  const ANAHTAR_HARCAMALAR = "yurtButce.harcamalar";
+
+  // Her kategori için özel tasarruf ipucu. Anahtar = kategori adı, değer = ipucu metni.
+  const IPUCLARI = {
+    "Yemek": "Yurt yemekhanesini kullanıp haftada 2 gün evden yemek getirerek ayda 1.200 TL tasarruf edebilirsin.",
+    "Kahve/Atıştırmalık": "Termos kullanarak ayda 900 TL tasarruf edebilirsin.",
+    "Ulaşım": "Aylık öğrenci kartı almak ve kısa mesafeleri yürümek ayda 600 TL tasarruf sağlar.",
+    "Kırtasiye": "İkinci el kitap alıp notları arkadaşlarınla paylaşarak ayda 300 TL tasarruf edebilirsin.",
+    "Diğer": "Planlamadığın bir şeyi almadan önce 24 saat bekle; çoğu zaman vazgeçip ayda 500 TL tasarruf edersin."
+  };
+
+  // HTML'deki elemanları id'leriyle bulup değişkenlere koyuyoruz.
+  // Böylece JavaScript bu elemanların yazısını/rengini değiştirebilir.
+  const limitKutusu = document.getElementById("limit");
+  const form = document.getElementById("form");
+  const adKutusu = document.getElementById("ad");
+  const kategoriKutusu = document.getElementById("kategori");
+  const tutarKutusu = document.getElementById("tutar");
+  const ipucuKutusu = document.getElementById("ipucu");
+  const toplamYazi = document.getElementById("toplam");
+  const kalanYazi = document.getElementById("kalan");
+  const yuzdeYazi = document.getElementById("yuzde");
+  const cubukDolgu = document.getElementById("cubukDolgu");
+  const uyariKutusu = document.getElementById("uyari");
+  const bosYazi = document.getElementById("bos");
+  const liste = document.getElementById("harcamaListesi");
+
+  // Harcamaları bu dizide (liste) tutacağız. Başta boş; aşağıda kayıtlı veriyle doldurulur.
+  let harcamalar = [];
+
+  // --- 2) YARDIMCI FONKSİYONLAR -----------------------------------------
+
+  // Sayıyı "1.250,50 TL" gibi Türkçe biçimde yazar.
+  function paraYaz(sayi) {
+    // toLocaleString: sayıyı Türkiye biçimine çevirir (binlik nokta, ondalık virgül).
+    return sayi.toLocaleString("tr-TR", { maximumFractionDigits: 2 }) + " TL";
+  }
+
+  // Kayıtlı veriyi tarayıcı hafızasından okur.
+  function kayitliVeriyiYukle() {
+    // try/catch: bir şey ters giderse (bozuk veri gibi) sayfa çökmesin diye.
+    try {
+      // getItem: çekmeceden veriyi alır. Yoksa null döner.
+      const kayitliLimit = localStorage.getItem(ANAHTAR_LIMIT);
+      const kayitliListe = localStorage.getItem(ANAHTAR_HARCAMALAR);
+
+      // Limit varsa kutuya yaz.
+      if (kayitliLimit !== null) limitKutusu.value = kayitliLimit;
+
+      // Liste metin olarak saklanmıştı; JSON.parse onu tekrar diziye çevirir.
+      if (kayitliListe !== null) harcamalar = JSON.parse(kayitliListe);
+    } catch (hata) {
+      // Okuma başarısız olursa boş listeyle devam et.
+      harcamalar = [];
+    }
+  }
+
+  // Limiti ve harcamaları tarayıcı hafızasına kaydeder.
+  function kaydet() {
+    try {
+      // setItem: çekmeceye veri koyar. Sadece metin saklanabilir.
+      localStorage.setItem(ANAHTAR_LIMIT, limitKutusu.value);
+      // JSON.stringify: diziyi metne çevirir ki saklayabilelim.
+      localStorage.setItem(ANAHTAR_HARCAMALAR, JSON.stringify(harcamalar));
+    } catch (hata) {
+      // Hafıza dolu ya da kapalıysa sessizce geç.
+    }
+  }
+
+  // --- 3) EKRANI GÜNCELLEYEN ANA FONKSİYONLAR ---------------------------
+
+  // Toplam, kalan, yüzde, çubuk ve uyarıyı hesaplayıp ekrana yazar.
+  function ozetiGuncelle() {
+    // reduce: dizideki tüm tutarları tek tek toplar. 0 başlangıç değeridir.
+    const toplam = harcamalar.reduce((t, h) => t + h.tutar, 0);
+
+    // Kutudaki yazıyı sayıya çevir; boşsa ya da hatalıysa 0 say.
+    const limit = Number(limitKutusu.value) || 0;
+
+    // Kalan bütçe = limit - toplam harcama.
+    const kalan = limit - toplam;
+
+    // Yüzde = harcanan / limit * 100. Limit 0 ise bölme hatası olmasın diye 0 yaz.
+    const yuzde = limit > 0 ? (toplam / limit) * 100 : 0;
+
+    // Hesaplanan değerleri ekrandaki kutulara yazıyoruz.
+    toplamYazi.textContent = paraYaz(toplam);
+    kalanYazi.textContent = paraYaz(kalan);
+    yuzdeYazi.textContent = "%" + Math.round(yuzde);
+
+    // Kalan eksiye düştüyse yazıyı kırmızı yap (classList.toggle: sınıfı ekle/çıkar).
+    kalanYazi.classList.toggle("eksi", kalan < 0);
+
+    // Çubuğun genişliği yüzdeye göre; en fazla %100'e kadar dolsun.
+    cubukDolgu.style.width = Math.min(yuzde, 100) + "%";
+
+    // Önce eski renkleri ve uyarıyı temizle.
+    cubukDolgu.className = "";
+    uyariKutusu.hidden = true;
+    uyariKutusu.className = "uyari";
+
+    // Limit girilmediyse uyarı göstermenin anlamı yok, burada bitir.
+    if (limit <= 0) return;
+
+    if (yuzde > 100) {
+      // %100'ü aştık: KIRMIZI uyarı.
+      cubukDolgu.classList.add("kirmizi");
+      uyariKutusu.classList.add("kirmizi");
+      uyariKutusu.textContent = "⛔ Bütçeni aştın! Limitinin " + paraYaz(-kalan) + " üzerindesin.";
+      uyariKutusu.hidden = false;
+    } else if (yuzde >= 80) {
+      // %80 ile %100 arası: SARI uyarı.
+      cubukDolgu.classList.add("sari");
+      uyariKutusu.classList.add("sari");
+      uyariKutusu.textContent = "⚠️ Dikkat! Bütçenin %" + Math.round(yuzde) + "'ini kullandın. Sadece " + paraYaz(kalan) + " kaldı.";
+      uyariKutusu.hidden = false;
+    }
+  }
+
+  // Harcama listesini ekrana çizer.
+  function listeyiCiz() {
+    // Önce listenin içini boşalt, sonra baştan çiz.
+    liste.innerHTML = "";
+
+    // Hiç harcama yoksa "Henüz harcama eklemedin" yazısını göster.
+    bosYazi.hidden = harcamalar.length > 0;
+
+    // Her harcama için bir satır (li) oluştur.
+    harcamalar.forEach(function (h) {
+      const satir = document.createElement("li");
+
+      // Sol taraf: ad + kategori etiketi.
+      const bilgi = document.createElement("div");
+      bilgi.className = "h-bilgi";
+
+      const ad = document.createElement("div");
+      ad.className = "h-ad";
+      // textContent kullanıyoruz (innerHTML değil): kullanıcı HTML kodu yazsa bile çalışmaz, güvenli.
+      ad.textContent = h.ad;
+
+      const kat = document.createElement("span");
+      kat.className = "h-kat";
+      kat.textContent = h.kategori;
+
+      bilgi.appendChild(ad);
+      bilgi.appendChild(kat);
+
+      // Orta: tutar.
+      const tutar = document.createElement("div");
+      tutar.className = "h-tutar";
+      tutar.textContent = paraYaz(h.tutar);
+
+      // Sağ: Sil butonu.
+      const sil = document.createElement("button");
+      sil.type = "button";
+      sil.className = "sil";
+      sil.textContent = "Sil";
+      sil.setAttribute("aria-label", h.ad + " harcamasını sil");
+      // Butona tıklanınca bu harcamanın kimliğiyle (id) silme fonksiyonu çalışsın.
+      sil.addEventListener("click", function () { harcamaSil(h.id); });
+
+      // Parçaları satıra, satırı listeye ekle.
+      satir.appendChild(bilgi);
+      satir.appendChild(tutar);
+      satir.appendChild(sil);
+      liste.appendChild(satir);
+    });
+  }
+
+  // Seçili kategoriye uygun ipucunu gösterir.
+  function ipucunuGoster() {
+    ipucuKutusu.textContent = IPUCLARI[kategoriKutusu.value];
+  }
+
+  // Her şeyi tek seferde yeniler: liste + özet.
+  function hepsiniYenile() {
+    listeyiCiz();
+    ozetiGuncelle();
+  }
+
+  // --- 4) KULLANICI İŞLEMLERİ -------------------------------------------
+
+  // Harcama silme: verilen id dışındakileri tutar (filter), yani o harcamayı atar.
+  function harcamaSil(id) {
+    harcamalar = harcamalar.filter(function (h) { return h.id !== id; });
+    kaydet();
+    hepsiniYenile();
+  }
+
+  // Form gönderilince (Harcamayı ekle'ye basınca) çalışır.
+  form.addEventListener("submit", function (olay) {
+    // Sayfanın yenilenmesini engelle (formların varsayılan davranışı budur).
+    olay.preventDefault();
+
+    const ad = adKutusu.value.trim();      // trim: baştaki/sondaki boşlukları siler
+    const tutar = Number(tutarKutusu.value); // yazıyı sayıya çevir
+
+    // Ad boşsa ya da tutar geçersizse ekleme.
+    if (ad === "" || !(tutar > 0)) return;
+
+    // Yeni harcamayı diziye ekle. id olarak şu anki zamanı kullanıyoruz (her seferinde farklıdır).
+    harcamalar.push({
+      id: Date.now(),
+      ad: ad,
+      kategori: kategoriKutusu.value,
+      tutar: tutar
+    });
+
+    kaydet();
+    hepsiniYenile();
+
+    // Formu temizle ve imleci tekrar ad kutusuna getir.
+    adKutusu.value = "";
+    tutarKutusu.value = "";
+    adKutusu.focus();
+  });
+
+  // Limit kutusuna her yazıldığında kaydet ve özeti yeniden hesapla.
+  limitKutusu.addEventListener("input", function () {
+    kaydet();
+    ozetiGuncelle();
+  });
+
+  // Kategori değişince ipucunu güncelle.
+  kategoriKutusu.addEventListener("change", ipucunuGoster);
+
+  // --- 5) SAYFA AÇILINCA ÇALIŞANLAR -------------------------------------
+
+  kayitliVeriyiYukle(); // önce kayıtlı veriyi oku
+  hepsiniYenile();      // sonra ekrana çiz
+  ipucunuGoster();      // ilk kategorinin ipucunu göster
+</script>
 
 </body>
 </html>
